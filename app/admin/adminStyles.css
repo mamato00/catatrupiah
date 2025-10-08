@@ -1,0 +1,296 @@
+* {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+}
+
+:root {
+  --primary:#006769;
+  --secondary: #40A578;
+  --third:#26bb84;
+  --fourth:#E6FF94;
+  --accept: #52d393;
+  --reject: #d35252;
+}
+
+body {
+  background-color: var(--primary); 
+}
+
+aside {
+  display: grid;
+  grid-template-columns: 20% 20% 20% 20%;
+  align-items: center;
+  justify-content: center;
+  text-align:center;
+  background-color: var(--secondary);
+  width: 100%;
+}
+
+main {
+  padding: 20px 20px 0 20px;
+  flex-grow: 1;
+  color: rgb(255, 255, 255);
+}
+
+#profile-name {
+  display:none;
+}
+
+#profile-pict {
+  display:none;
+  width: 150px;
+  height: 150px; 
+  border-radius: 50%; /* Membuat bingkai lingkaran */
+  object-fit: cover; /* Agar gambar tetap proporsional dalam lingkaran */
+  border: 5px solid white; /* Warna dan ukuran bingkai */
+}
+
+aside p {
+  display:none
+}
+
+aside i {
+  width: 100%;
+}
+
+aside > a{
+  transition: ease-out 0.2s;
+}
+
+@media (min-width: 1001px) {
+  aside {
+    float: left;
+    position:fixed;
+    width: 220px;
+    height: 100vh;
+    display:flex;
+    color: rgb(255, 255, 255);
+    font-weight:500;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  aside > a > p{
+    display:inline-block;
+    text-decoration: none;
+    color:white;
+    margin-bottom: 25px;
+    margin-top: auto;
+    transition: ease-out 0.2s;
+  }
+
+  aside > a {
+    margin-top: auto;
+  }
+  
+  aside i {
+    width:fit-content;
+  }
+
+  main {
+    margin-left: 220px;
+    padding: 20px 20px 0 20px;
+    flex-grow: 1;
+    background-color: var(--primary); 
+    color: rgb(255, 255, 255);
+  }
+  #profile-name {
+    display: block;
+    margin-bottom:50px;
+  }
+
+  #profile-pict {
+    display:block;
+    margin-top: 50px;
+    margin-bottom: 10px;
+    width: 40%;
+    height: auto;
+  }
+
+  aside > div > p {
+    display:block;
+  }
+
+  aside > div > i {
+    margin-left:25px;
+    margin-right: 5px;
+  }
+}
+
+
+aside > div:not(#profile-name){
+  width:90%;
+  height:50px;
+  display: flex;
+  align-items: center;
+  justify-content: left;
+  cursor: pointer;
+  color:rgb(255, 255, 255);
+  border-radius: 8px;
+  transition: ease-out 0.2s;
+}
+
+aside > div:not(#profile-name) > p {
+  transition: ease-out 0.2s;
+}
+
+aside > div:not(#profile-name):hover {
+  transform: scale(1.1);
+}
+
+aside > a:hover {
+  transform: scale(1.1);
+}
+
+/* Scrollbar */
+/* width */
+::-webkit-scrollbar {
+  width:8px;
+}
+
+/* Track */
+::-webkit-scrollbar-track {
+  background: #f1f1f1; 
+  border-radius:10px;
+}
+ 
+/* Handle */
+::-webkit-scrollbar-thumb {
+  background: #888; 
+}
+
+/* Handle on hover */
+::-webkit-scrollbar-thumb:hover {
+  background: #555; 
+}
+
+.hidden {
+    display: none;
+}
+
+.selected {
+    font-weight: bold;
+    background-color: rgba(187, 221, 235, 0.42);
+}
+
+#dashboard-content, #database-users-content, #settings-content {
+  min-width: 75vw;
+}
+
+/* Form Styles */
+form {
+  max-width: 600px;
+  margin: 20px auto;
+  padding: 20px;
+  background-color: #fff;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+form label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: bold;
+  color: black;
+}
+
+form input[type="text"],
+form input[type="email"],
+form input[type="password"] {
+  width: calc(100% - 22px);
+  padding: 10px;
+  margin-bottom: 20px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+button {
+  background-color: #28a745;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+button:hover {
+  background-color: #218838;
+}
+
+.delete-btn {
+  background-color: #b13c3c;
+}
+
+.delete-btn:hover {
+  background-color: #8f3232;
+}
+
+/* Table Styles */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0;
+}
+
+table thead {
+  background-color: #333;
+  color: white;
+}
+
+table th, table td {
+  padding: 10px;
+  border: 1px solid #ddd;
+  text-align: left;
+}
+
+table tbody tr:nth-child(odd) {
+  background-color: #395c68;
+}
+
+table tbody tr:hover {
+  background-color: #437b7aa3;
+}
+
+button.delete-user-btn {
+  background-color: #dc3545;
+  color: white;
+  border: none;
+  padding: 5px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+button.delete-user-btn:hover {
+  background-color: #c82333;
+}
+
+button#add-admin-btn {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 16px;
+  margin-bottom: 20px;
+}
+
+button#add-admin-btn:hover {
+  background-color: #0069d9;
+}
+
+.dashboard-stats .stat{
+  width: 10em;
+  margin: 20px;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(#04c780, rgb(54, 139, 96));
+  border-radius: 15px;
+  padding: 10px;
+  align-items: center;
+  text-align: center;
+  justify-content: space-around;
+}

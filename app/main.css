@@ -1,0 +1,572 @@
+* {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+}
+
+:root {
+  --primary:#006769;
+  --secondary: #40A578;
+  --third:#26bb84;
+  --fourth:#E6FF94;
+  --accept: #52d393;
+  --reject: #d35252;
+}
+
+body {
+  background-color: var(--primary); 
+}
+
+aside {
+  display: grid;
+  grid-template-columns: 20% 20% 20% 20% 20%;
+  align-items: center;
+  justify-content: center;
+  text-align:center;
+  background-color: var(--secondary);
+  width: 100%;
+}
+
+main {
+  padding: 20px 20px 0 20px;
+  flex-grow: 1;
+  color: rgb(255, 255, 255);
+}
+
+#profile-name {
+  display:none;
+}
+
+#profile-pict {
+  display:none;
+  width: 150px;
+  height: 150px; 
+  border-radius: 50%; /* Membuat bingkai lingkaran */
+  object-fit: cover; /* Agar gambar tetap proporsional dalam lingkaran */
+  border: 5px solid white; /* Warna dan ukuran bingkai */
+}
+
+aside p {
+  display:none
+}
+
+aside i {
+  width: 100%;
+}
+
+aside > a{
+  transition: ease-out 0.2s;
+}
+
+@media (min-width: 1001px) {
+  aside {
+    float: left;
+    position:fixed;
+    width: 220px;
+    height: 100vh;
+    display:flex;
+    color: rgb(255, 255, 255);
+    font-weight:500;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  aside > a > p{
+    display:inline-block;
+    text-decoration: none;
+    color:white;
+    margin-bottom: 25px;
+    margin-top: auto;
+    transition: ease-out 0.2s;
+  }
+
+  aside > a {
+    margin-top: auto;
+  }
+  
+  aside i {
+    width:fit-content;
+  }
+
+  main {
+    margin-left: 220px;
+    padding: 20px 20px 0 20px;
+    flex-grow: 1;
+    background-color: var(--primary); 
+    color: rgb(255, 255, 255);
+  }
+  #profile-name {
+    display: block;
+    margin-bottom:50px;
+  }
+
+  #profile-pict {
+    display:block;
+    margin-top: 50px;
+    margin-bottom: 10px;
+    width: 40%;
+    height: auto;
+  }
+
+  aside > div > p {
+    display:block;
+  }
+
+  aside > div > i {
+    margin-left:25px;
+    margin-right: 5px;
+  }
+}
+
+
+aside > div:not(#profile-name){
+  width:90%;
+  height:50px;
+  display: flex;
+  align-items: center;
+  justify-content: left;
+  cursor: pointer;
+  color:rgb(255, 255, 255);
+  border-radius: 8px;
+  transition: ease-out 0.2s;
+}
+
+aside > div:not(#profile-name) > p {
+  transition: ease-out 0.2s;
+}
+
+aside > div:not(#profile-name):hover {
+  transform: scale(1.1);
+}
+
+aside > a:hover {
+  transform: scale(1.1);
+}
+
+/* Scrollbar */
+/* width */
+::-webkit-scrollbar {
+  width:8px;
+}
+
+/* Track */
+::-webkit-scrollbar-track {
+  background: #f1f1f1; 
+  border-radius:10px;
+}
+ 
+/* Handle */
+::-webkit-scrollbar-thumb {
+  background: #888; 
+}
+
+/* Handle on hover */
+::-webkit-scrollbar-thumb:hover {
+  background: #555; 
+}
+
+#add-input:active {
+  transform: scale(0.9);
+}
+
+#add-input-box {
+  background-color: #3fb2e3;
+  border-radius: 10px;
+  display:flex;
+  align-items: center;
+  justify-content: space-around;
+  width: 15%;
+  padding:5px;
+  transition: ease-out 0.2s;
+  cursor:pointer;
+}
+
+#add-input-box > p{
+  font-size: 1.2vw;
+}
+
+#add-input-box:hover {
+  transform:scale(1.05);
+}
+
+
+/* The popup form - hidden by default */
+.form-popup {
+  display: none;
+  height: 100vh;
+  background-color: #191b1a7b;
+  width:100%;
+  position: fixed;
+  top: 0%;
+  left:0%;
+  color: black;
+}
+
+/* Animasi Fade In dan Fade Out */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+/* Ketika form sedang ditampilkan */
+.form-popup.show {
+  display: block;
+  animation: fadeIn 0.5s;
+}
+
+/* Ketika form sedang disembunyikan */
+.form-popup.hide {
+  animation: fadeOut 0.5s;
+  animation-fill-mode: forwards;
+}
+
+/* Add styles to the form container */
+.form-container {
+  background: linear-gradient(0deg, rgb(203, 248, 255) 0%, rgb(0, 255, 174) 100%);
+  padding: 25px 35px;
+  margin: auto;
+  border-radius: 20px;
+  width:40%;
+  margin-top:50px;
+}
+
+.kategori {
+  width:100%;
+  padding:2px;
+  margin:4px;
+}
+
+.form-container input{
+  display:block;
+  width: 100%;
+  padding: 6px;
+  border: none;
+  background: #f1f1f1;
+  margin-top:5px;
+}
+
+.form-container input[type="radio"], label[name="kategori"] {
+  width: auto;  
+}
+
+.radio-box {
+  display: grid;
+  width:200px;
+  grid-template-columns: auto auto;
+}
+
+.form-container .btn {
+  background-color: #04AA6D;
+  color: white;
+  padding: 1em  0.5em;
+  border: none;
+  cursor: pointer;
+  width: 100%;
+  margin-top: 10px;
+  opacity: 0.8;
+}
+
+.form-container .cancel {
+  background-color: red;
+}
+
+.form-container .btn:hover, .open-button:hover {
+  opacity: 1;
+}
+
+.hidden {
+    display: none;
+}
+
+.selected {
+    font-weight: bold;
+    background-color: rgba(187, 221, 235, 0.42);
+}
+
+.transactions {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.transaction-card {
+  display:grid;
+  width: 96%;
+  grid-template-columns: 5% auto 15% 15% 30% 5% 5%;
+  background-color: var(--third);
+  color:white;
+  box-shadow: 3px 3px 4px rgba(0,0,0,0.2);
+  padding: 10px;
+  margin-top: 10px;
+  border-radius: 15px;
+  align-items: center;
+}
+
+.transaction-card > p {
+  margin: 5px 0;
+  overflow: hidden;
+}
+
+.transaction-tools{
+  width:2em;
+}
+
+.category-image {
+  width:2em;
+}
+
+
+#dashboard-content, #input-data-content, #cetak-data-content, #settings-content {
+  min-height: 80vh;
+  min-width: 75vw;
+}
+
+@media (max-width: 1000px) {
+  .transaction-card {
+    grid-template-columns: 10% 40% 25% 12% 12%;
+  }
+  #desc {
+    display: none;
+  }
+  #kat {
+    display: none;
+  }
+}
+
+.dashboard-items {
+  display: grid;
+  height: 90vh;
+  grid-template-areas: 
+    'main-chart main-chart last-transaction'
+    'main-chart main-chart max-transaction'
+    'total-pengeluaran total-pemasukan dompet';
+  grid-template-rows: repeat(2, 1fr) 1fr;
+  grid-template-columns: 2fr 2fr 1fr;
+  grid-gap: 10px;
+}
+
+@media (max-width: 1000px) {
+  .dashboard-items {
+    display: flex;
+    flex-direction: column;
+  }
+
+  #myChart {
+    height: 1000px;
+  }
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(#04c780, rgb(54, 139, 96));
+  border-radius: 15px;
+  padding: 10px;
+  align-items: center;
+  text-align: center;
+  justify-content: space-around;
+}
+
+.main-chart {
+  grid-area: main-chart;
+  background: linear-gradient(#04c780, rgb(54, 139, 96));
+  border-radius: 20px;
+  width: 100%;
+  display: flex;
+  justify-content: center; 
+}
+
+#myChart {
+  padding:10px;
+}
+
+#last-transaction {
+  grid-area: last-transaction;
+}
+
+#max-transaction {
+  grid-area: max-transaction;
+} 
+
+#total-pengeluaran {
+  grid-area: total-pengeluaran;
+}
+
+#total-pemasukan {
+  grid-area: total-pemasukan;
+}
+
+#total-pengeluaran {
+  grid-area: total-pengeluaran;
+}
+
+#dompet {
+  grid-area: dompet;
+}
+
+.header-box {
+  display:flex;
+  width:100%;
+}
+
+#filter-box {
+  width: 60vw;
+  border-radius:10px;
+  margin-left:10px;
+  background-color: #279fe5;
+  color:rgb(255, 255, 255);
+  display: inline-block;
+  padding:5px 20px 5px 20px;
+  transition: ease-out 0.2s;
+  font-size: small;
+  align-items: center;
+  justify-items: left;
+}
+
+#filter-box > input {
+  margin-left: 10px;
+  margin-right: 5px;
+  margin-top: 10px;
+  border-radius: 5px;
+}
+
+#filter-box i {
+  margin-right: 10px;
+  margin-left: 10px;
+}
+
+@media (max-width: 1000px) {
+  #filter-box {
+    display: flex;
+    flex-direction: column;
+    justify-content: left;
+    align-items: start;
+  }
+}
+
+#cetak-data-content {
+  padding: 20px;
+  padding-bottom: 20px;
+  width:30vw;
+  height: 100px;
+}
+
+.cetak-menu {
+  display: flex;
+  flex-direction: column;
+  margin: 10px;
+}
+
+.cetak-menu > label, .cetak-menu > input, .cetak-menu > h1, .cetak-menu > button {
+  margin-top:20px;
+}
+
+.cetak-menu button {
+  background-color: var(--third);
+  border-radius: 8px;
+  border: 2px solid white;
+  color:white;
+  width: fit-content;
+  padding:2px 10px 2px 10px;
+  margin-top: 20px;
+}
+
+.cetak-menu button:hover {
+  background-color: #94dec4d6;
+}
+
+.cetak-menu button:active {
+  background-color: #62ab92d6;
+}
+
+#cetak-data-content {
+  overflow: auto;
+}
+
+.cetak-content {
+  min-width: 70vw;
+  display: grid;
+  grid-template-columns: 30% 70%;
+}
+
+@media (max-width: 1000px) {
+  .cetak-content {
+    display: flex;
+    flex-direction: column;
+  } 
+}
+
+.data-table {
+  background-color: white;
+  min-height: 80vh;
+  color: black;
+}
+
+.table-cetak {
+  width: 100%;
+  table-layout: fixed;
+  border: 1px solid black;
+  border-collapse: collapse;
+}
+
+.table-cetak, th, td {
+  border: 1px solid black;
+  padding: 10px;
+  font-size: small;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+th, td {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#settings-content {
+  font-size: 12px;
+}
+
+#settings-content input[type="file"]  {
+  border: none;
+  padding: 0.75rem 1.5rem;
+  color: #ffffff;
+  font-size: 0.75rem;
+  border-radius: 5px;
+}
+
+#settings-content input[name="submit"] {
+  padding: 5px;
+  background-color: var(--accept);
+  border: none;
+  color:white;
+  border-radius: 5px;
+}
+
+#settings-content input[name="delete"] {
+  padding: 5px;
+  background-color: var(--reject);
+  border: none;
+  color:white;
+  border-radius: 5px;
+}
+
+#settings-content form {
+  display: flex;
+  width: 40vw;
+  justify-content: space-between;
+  align-items: start;
+  margin: 10px;
+}
+
+@media (max-width: 1000px) {
+  #settings-content form {
+    width: 80vw;
+  }
+}
